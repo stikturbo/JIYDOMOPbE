@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лудоморье — игровой автомат</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <!-- Две радиокнопки позволяют запускать CSS-анимацию при каждом нажатии. -->
+    <input class="spin-state" type="radio" name="spin" id="spin-a" aria-label="Запустить барабан">
+    <input class="spin-state" type="radio" name="spin" id="spin-b" aria-label="Запустить барабан ещё раз">
+
+    <section class="machine" aria-label="Игровой автомат Лудоморье">
+      <img class="zigzag zigzag-top zigzag-desktop" src="assets/zigzag-top.svg" alt="">
+      <img class="zigzag zigzag-top zigzag-compact" src="assets/mobile-zigzag-top.svg" alt="">
+
+      <div class="lights lights-reels" aria-hidden="true">
+        <img src="assets/lights-reels.svg" alt="">
+        <div class="light-row light-row-top">
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+        </div>
+        <div class="light-row light-row-bottom">
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+        </div>
+      </div>
+
+      <img class="reel-frame reel-frame-desktop" src="assets/reel-frame.svg" alt="">
+      <img class="reel-frame reel-frame-tablet" src="assets/tablet-reel-frame.svg" alt="">
+      <img class="reel-frame reel-frame-phone" src="assets/phone-reel-frame.svg" alt="">
+      <img class="reel-divider reel-divider-desktop" src="assets/reel-divider.svg" alt="">
+      <img class="reel-divider reel-divider-tablet" src="assets/tablet-reel-divider.svg" alt="">
+      <img class="reel-divider reel-divider-phone" src="assets/phone-reel-divider.svg" alt="">
+      <div class="reels" aria-label="Лудоморье">
+        <div class="reel">
+          <div class="reel-track">
+            <div class="triplet"><span>л</span><span>о</span><span>р</span></div>
+            <div class="triplet"><span>7</span><span>у</span><span>ж</span></div>
+            <div class="triplet"><span>ф</span><span>ш</span><span>а</span></div>
+            <div class="triplet"><span>р</span><span>7</span><span>л</span></div>
+            <div class="triplet"><span>м</span><span>с</span><span>о</span></div>
+            <div class="triplet"><span>л</span><span>о</span><span>р</span></div>
+          </div>
+        </div>
+        <div class="reel">
+          <div class="reel-track">
+            <div class="triplet"><span>у</span><span>м</span><span>ь</span></div>
+            <div class="triplet"><span>к</span><span>7</span><span>и</span></div>
+            <div class="triplet"><span>л</span><span>о</span><span>т</span></div>
+            <div class="triplet"><span>7</span><span>а</span><span>р</span></div>
+            <div class="triplet"><span>в</span><span>е</span><span>7</span></div>
+            <div class="triplet"><span>у</span><span>м</span><span>ь</span></div>
+          </div>
+        </div>
+        <div class="reel">
+          <div class="reel-track">
+            <div class="triplet"><span>д</span><span>о</span><span>е</span></div>
+            <div class="triplet"><span>а</span><span>р</span><span>7</span></div>
+            <div class="triplet"><span>к</span><span>о</span><span>т</span></div>
+            <div class="triplet"><span>7</span><span>н</span><span>у</span></div>
+            <div class="triplet"><span>ь</span><span>с</span><span>7</span></div>
+            <div class="triplet"><span>д</span><span>о</span><span>е</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hedgehog" aria-hidden="true"><img src="assets/hedgehog.svg" alt=""><span>!!!</span></div>
+      <label class="spin-button spin-button-a" for="spin-a" aria-label="Крутить барабан"><span class="visually-hidden">Крутить барабан</span></label>
+      <label class="spin-button spin-button-b" for="spin-b" aria-label="Крутить барабан ещё раз"><span class="visually-hidden">Крутить барабан ещё раз</span></label>
+
+      <div class="dispenser" aria-hidden="true"></div>
+      <img class="dispenser-tip dispenser-tip-desktop" src="assets/payout-arrow.svg" alt="">
+      <img class="dispenser-tip dispenser-tip-tablet" src="assets/tablet-payout.svg" alt="">
+      <img class="dispenser-tip dispenser-tip-phone" src="assets/phone-payout.svg" alt="">
+
+      <img class="catcher-part catcher-back" src="assets/bag-back.svg" alt="">
+
+      <img class="chip chip-fly chip-fly-one" src="assets/chip-yellow.svg" alt="">
+      <img class="chip chip-fly chip-fly-two" src="assets/chip-pink.svg" alt="">
+      <img class="chip chip-fly chip-fly-three" src="assets/chip-yellow.svg" alt="">
+      <img class="chip chip-fly chip-fly-four" src="assets/chip-pink.svg" alt="">
+      <img class="chip chip-fly chip-fly-five" src="assets/chip-yellow.svg" alt="">
+      <img class="chip chip-fly chip-fly-six" src="assets/chip-pink.svg" alt="">
+      <img class="chip chip-fly chip-fly-seven" src="assets/chip-yellow.svg" alt="">
+      <img class="chip chip-fly chip-fly-eight" src="assets/chip-pink.svg" alt="">
+
+      <img class="catcher-part catcher-front" src="assets/arms-bag-front.svg" alt="">
+
+      <img class="zigzag zigzag-bottom zigzag-desktop" src="assets/zigzag-bottom.svg" alt="">
+      <img class="zigzag zigzag-bottom zigzag-compact" src="assets/mobile-zigzag-bottom.svg" alt="">
+    </section>
+
+    <footer class="footer">
+      <div class="dice-panel" aria-hidden="true">
+        <img class="dice-edge dice-edge-top" src="assets/dice-edge.svg" alt="">
+        <div class="dice-fill"></div>
+        <div class="dice-row dice-row-1 dice-row-right">
+          <div class="dice-track">
+            <div class="dice-sequence">
+              <img src="assets/dice-4.svg" alt="">
+              <img src="assets/dice-1.svg" alt="">
+              <img src="assets/dice-6.svg" alt="">
+              <img src="assets/dice-2.svg" alt="">
+              <img src="assets/dice-5.svg" alt="">
+              <img src="assets/dice-3.svg" alt="">
+            </div>
+            <div class="dice-sequence">
+              <img src="assets/dice-4.svg" alt="">
+              <img src="assets/dice-1.svg" alt="">
+              <img src="assets/dice-6.svg" alt="">
+              <img src="assets/dice-2.svg" alt="">
+              <img src="assets/dice-5.svg" alt="">
+              <img src="assets/dice-3.svg" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="dice-row dice-row-2 dice-row-left">
+          <div class="dice-track">
+            <div class="dice-sequence">
+              <img src="assets/dice-2.svg" alt="">
+              <img src="assets/dice-5.svg" alt="">
+              <img src="assets/dice-3.svg" alt="">
+              <img src="assets/dice-6.svg" alt="">
+              <img src="assets/dice-1.svg" alt="">
+              <img src="assets/dice-4.svg" alt="">
+            </div>
+            <div class="dice-sequence">
+              <img src="assets/dice-2.svg" alt="">
+              <img src="assets/dice-5.svg" alt="">
+              <img src="assets/dice-3.svg" alt="">
+              <img src="assets/dice-6.svg" alt="">
+              <img src="assets/dice-1.svg" alt="">
+              <img src="assets/dice-4.svg" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="dice-row dice-row-3 dice-row-right">
+          <div class="dice-track">
+            <div class="dice-sequence">
+              <img src="assets/dice-6.svg" alt="">
+              <img src="assets/dice-3.svg" alt="">
+              <img src="assets/dice-1.svg" alt="">
+              <img src="assets/dice-4.svg" alt="">
+              <img src="assets/dice-2.svg" alt="">
+              <img src="assets/dice-5.svg" alt="">
+            </div>
+            <div class="dice-sequence">
+              <img src="assets/dice-6.svg" alt="">
+              <img src="assets/dice-3.svg" alt="">
+              <img src="assets/dice-1.svg" alt="">
+              <img src="assets/dice-4.svg" alt="">
+              <img src="assets/dice-2.svg" alt="">
+              <img src="assets/dice-5.svg" alt="">
+            </div>
+          </div>
+        </div>
+        <img class="dice-edge dice-edge-bottom" src="assets/dice-edge.svg" alt="">
+      </div>
+      <div class="lights lights-dice" aria-hidden="true">
+        <img src="assets/lights-dice.svg" alt="">
+        <div class="light-row light-row-top">
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+        </div>
+        <div class="light-row light-row-bottom">
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+          <span class="light-dot"></span>
+        </div>
+      </div>
+      <div class="footer-credits">
+        <span>Алешечкин Константин<br>Дмитриевич</span>
+        <span>БРИЦП261</span>
+      </div>
+      <div class="footer-burst" aria-hidden="true">
+        <img class="footer-burst-tablet" src="assets/tablet-burst.svg" alt="">
+        <img class="footer-burst-phone" src="assets/phone-burst.svg" alt="">
+        <span>!!!</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

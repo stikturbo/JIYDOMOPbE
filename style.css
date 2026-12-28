@@ -1,0 +1,198 @@
+:root{--purple:#582b85;--deep-purple:#462369;--yellow:#e9c634;--pink:#c94359}
+*{box-sizing:border-box}
+html{background:#202020}
+body{margin:0;font-family:"Book Antiqua","Palatino Linotype",Georgia,serif}
+.page{width:100%;max-width:3072px;margin:0 auto;container-type:inline-size;overflow:hidden}
+.spin-state,.visually-hidden{width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.spin-state{position:fixed;top:50%;left:50%;opacity:0}
+.visually-hidden{position:absolute}
+.machine{position:relative;width:100%;height:168.16cqw;overflow:hidden;isolation:isolate;background:var(--purple);--chip-mid:32cqw;--chip-land:36cqw;--chip-hide:39cqw}
+
+/* Размеры перенесены из фрейма Figma 3072 × 7680. */
+.zigzag{position:absolute;z-index:20;left:-5.96cqw;width:112cqw;height:auto;pointer-events:none}
+.zigzag-top{top:-1.5cqw}
+.zigzag-bottom{top:162.4cqw;transform:rotate(180deg)}
+.zigzag-compact{display:none}
+.lights{position:absolute;z-index:5;pointer-events:none}
+.lights img{display:block;width:100%;height:auto}
+.lights-reels{top:9.766cqw;left:8.171cqw;width:54.818cqw}
+.light-row{position:absolute;left:0;right:0;height:3.255cqw;display:flex;justify-content:space-between}
+.light-row-top{top:0}
+.light-row-bottom{bottom:0}
+.light-dot{display:block;flex:none;width:2.85cqw;height:2.85cqw;margin:.2025cqw;border-radius:50%;background:var(--lit-color);box-shadow:0 0 .45cqw .08cqw var(--lit-color);animation:light-alternate 1.8s steps(1,end) infinite}
+.light-dot:nth-child(odd){--lit-color:var(--pink);--next-color:var(--yellow)}
+.light-dot:nth-child(even){--lit-color:var(--yellow);--next-color:var(--pink)}
+.light-row-bottom .light-dot:nth-child(odd){--lit-color:var(--yellow);--next-color:var(--pink)}
+.light-row-bottom .light-dot:nth-child(even){--lit-color:var(--pink);--next-color:var(--yellow)}
+.light-dot:nth-child(4n+1){animation-delay:0s}
+.light-dot:nth-child(4n+2){animation-delay:-.45s}
+.light-dot:nth-child(4n+3){animation-delay:-.9s}
+.light-dot:nth-child(4n){animation-delay:-1.35s}
+.light-row-bottom .light-dot{animation-duration:2.1s}
+.reel-frame,.reel-divider{position:absolute;z-index:2;top:15.625cqw;height:auto;pointer-events:none}
+.reel-frame{left:2.73cqw;width:65.72cqw}
+.reel-divider{left:23.87cqw;width:23.45cqw}
+.reel-frame-tablet,.reel-frame-phone,.reel-divider-tablet,.reel-divider-phone{display:none}
+.reels{position:absolute;z-index:3;top:15.625cqw;left:2.73cqw;width:65.72cqw;height:43.42cqw;display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;border-radius:7% / 27%}
+.reel{min-width:0;height:100%;overflow:hidden;text-align:center}
+.reel-track{height:600%;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));transform:translateY(0)}
+.triplet{min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));align-items:center;color:var(--pink);font-size:12.5cqw;font-weight:700;line-height:1}
+.triplet span{display:block;transform:translateY(-.45cqw)}
+.triplet span:last-child{transform:translateY(-1.1cqw)}
+
+.hedgehog{position:absolute;z-index:5;top:18.13cqw;left:75.52cqw;width:18.23cqw;height:23.44cqw;transform-origin:50% 65%;animation:hedgehog-wobble 1.4s ease-in-out infinite alternate;pointer-events:none}
+.hedgehog img{display:block;position:absolute;top:.55cqw;left:.34cqw;width:17.54cqw;height:auto}
+.hedgehog span{position:absolute;top:5.3cqw;left:0;right:0;display:block;text-align:center;color:var(--pink);font-size:12.7cqw;font-weight:700;line-height:1;letter-spacing:0}
+.spin-button{position:absolute;z-index:10;top:43.29cqw;left:77.96cqw;width:13.25cqw;height:13.25cqw;border:.325cqw solid white;border-radius:25%;background:var(--pink);cursor:pointer;transition:filter .12s,transform .12s}
+.spin-button:hover{filter:brightness(1.13)}
+.spin-button:active{transform:scale(.94)}
+.spin-button-b{display:none}
+#spin-a:checked ~ .machine .spin-button-a{display:none}
+#spin-a:checked ~ .machine .spin-button-b{display:block}
+#spin-b:checked ~ .machine .spin-button-a{display:block}
+#spin-b:checked ~ .machine .spin-button-b{display:none}
+#spin-a:focus-visible ~ .machine .spin-button-a,#spin-b:focus-visible ~ .machine .spin-button-b{outline:3px solid white;outline-offset:4px}
+
+.dispenser{position:absolute;z-index:5;top:72.23cqw;left:11.91cqw;width:76.14cqw;height:17.15cqw;border-radius:1.3cqw;background:var(--deep-purple)}
+.dispenser-tip{position:absolute;z-index:4;top:88.9cqw;left:27.15cqw;width:45.61cqw;height:auto;transform:rotate(180deg)}
+.dispenser-tip-tablet,.dispenser-tip-phone{display:none}
+.chip{position:absolute;display:block;width:14.67cqw;height:auto;pointer-events:none}
+.chip-fly{z-index:8;top:83cqw;width:10cqw;opacity:0;animation:chip-fall 5.5s linear var(--delay) infinite}
+.chip-fly-one{left:39cqw;--delay:0s}
+.chip-fly-two{left:51cqw;--delay:-.8s}
+.chip-fly-three{left:40cqw;--delay:-.8s}
+.chip-fly-four{left:45cqw;--delay:-1.6s}
+.chip-fly-five{left:49cqw;--delay:-2.5s}
+.chip-fly-six{left:38cqw;--delay:-3.1s}
+.chip-fly-seven{left:51cqw;--delay:-4.1s}
+.chip-fly-eight{left:41cqw;--delay:-4.1s}
+
+.catcher-part{position:absolute;display:block;height:auto;pointer-events:none;animation:bag-sway 5.5s ease-in-out infinite}
+.catcher-back{z-index:7;top:119.63cqw;left:29.92cqw;width:38.61cqw}
+.catcher-front{z-index:9;top:118.26cqw;left:-26.92cqw;width:153.74cqw}
+.footer{position:relative;height:81.84cqw;color:white;background:var(--pink);font-size:4.17cqw;font-weight:700;line-height:1.2;overflow:hidden}
+.dice-panel{position:absolute;top:7.43cqw;left:0;width:100%;height:52.25cqw;overflow:hidden;--dice-start:2.44cqw;--dice-period:97.656cqw}
+.dice-edge{position:absolute;z-index:0;left:-8.04cqw;width:116.02cqw;height:auto;pointer-events:none}
+.dice-edge-top{top:0}
+.dice-edge-bottom{top:47.66cqw}
+.dice-fill{position:absolute;z-index:1;top:2.31cqw;left:0;width:100%;height:47.66cqw;background:#d9d9d9}
+.dice-row{position:absolute;z-index:2;left:0;width:100%;height:13.672cqw;overflow:hidden}
+.dice-row-1{top:3.646cqw}
+.dice-row-2{top:19.303cqw}
+.dice-row-3{top:34.961cqw}
+.dice-track{display:flex;width:max-content;animation:dice-scroll 13s linear infinite}
+.dice-row-right .dice-track{animation-direction:reverse}
+.dice-row-2 .dice-track{animation-duration:11s}
+.dice-row-3 .dice-track{animation-duration:15.5s}
+.dice-sequence{display:flex;flex:none;gap:2.604cqw;padding-right:2.604cqw}
+.dice-sequence img{display:block;flex:none;width:13.672cqw;height:auto}
+.lights-dice{z-index:4;top:3.19cqw;left:3.451cqw;width:93.099cqw}
+.lights-dice .light-dot{animation-duration:2.2s}
+.footer-credits{position:absolute;z-index:3;left:6.28cqw;right:6.28cqw;bottom:3.87cqw;display:flex;justify-content:space-between;align-items:flex-end}
+.footer-burst{display:none}
+
+@keyframes hedgehog-wobble{from{transform:rotate(-10deg) scale(.9)}to{transform:rotate(10deg) scale(1.1)}}
+@keyframes reel-run-a{0%{transform:translateY(0)}73%{transform:translateY(-69%)}100%{transform:translateY(-83.333333%)}}
+@keyframes reel-run-b{0%{transform:translateY(0)}73%{transform:translateY(-69%)}100%{transform:translateY(-83.333333%)}}
+@keyframes chip-fall{0%,3%{opacity:0;transform:translateY(0) scale(.75) rotate(0)}7%{opacity:1}36%{opacity:1;transform:translateY(var(--chip-mid)) scale(.95) rotate(240deg)}41%{opacity:1;transform:translateY(var(--chip-land)) scale(.9) rotate(290deg)}45%,100%{opacity:0;transform:translateY(var(--chip-hide)) scale(.9) rotate(320deg)}}
+@keyframes bag-sway{0%,100%{transform:translateX(0)}16%{transform:translateX(-2.5cqw)}35%{transform:translateX(2cqw)}53%{transform:translateX(-1cqw)}72%{transform:translateX(3cqw)}88%{transform:translateX(-2cqw)}}
+@keyframes dice-scroll{from{transform:translateX(var(--dice-start))}to{transform:translateX(calc(var(--dice-start) - var(--dice-period)))}}
+@keyframes light-alternate{0%,49.9%{background-color:var(--lit-color);box-shadow:0 0 .45cqw .08cqw var(--lit-color)}50%,100%{background-color:var(--next-color);box-shadow:0 0 .45cqw .08cqw var(--next-color)}}
+#spin-a:checked ~ .machine .reel-track{animation:reel-run-a 2.8s cubic-bezier(.16,.54,.23,1) both}
+#spin-b:checked ~ .machine .reel-track{animation:reel-run-b 2.8s cubic-bezier(.16,.54,.23,1) both}
+.reel:nth-child(2) .reel-track{animation-delay:.2s!important}
+.reel:nth-child(3) .reel-track{animation-delay:.4s!important}
+/* На устройстве до 900 px используется планшетный макет.
+   На компьютере его можно проверить, сузив окно до 700 px. */
+/* Композиция широкого адаптива из фрейма Figma 834 × 2707. */
+@media (width < 900px) and (device-width < 900px), (width < 700px){
+  .machine{height:220.743cqw;--chip-mid:25cqw;--chip-land:29cqw;--chip-hide:32cqw}
+  .zigzag-desktop,.reel-frame-desktop,.reel-divider-desktop,.dispenser-tip-desktop,.hedgehog{display:none}
+  .zigzag-compact,.reel-frame-tablet,.reel-divider-tablet,.dispenser-tip-tablet{display:block}
+  .zigzag{left:-5.875cqw;width:111.631cqw}
+  .zigzag-top{top:-2.638cqw}
+  .zigzag-bottom{top:215.468cqw}
+  .lights-reels{top:11.151cqw;left:11.695cqw;width:76.259cqw}
+  .light-row{height:4.53cqw}
+  .light-dot{width:4.53cqw;height:4.53cqw;margin:0}
+  .reel-frame,.reel-divider,.reels{top:18.307cqw}
+  .reel-frame,.reels{left:2.398cqw;width:95.219cqw}
+  .reel-divider{left:33.019cqw;width:33.977cqw}
+  .reels{height:62.921cqw}
+  .triplet{font-size:18cqw}
+  .triplet span{transform:translateY(-.55cqw)}
+  .triplet span:last-child{transform:translateY(-1.35cqw)}
+  .spin-button{top:94.125cqw;left:20.264cqw;width:59.353cqw;height:15.228cqw;border:2px solid white;border-radius:2.758cqw}
+  .dispenser{top:116.906cqw;left:8.633cqw;width:82.614cqw;height:18.585cqw;border-radius:2.038cqw}
+  .dispenser-tip{top:137.62cqw;left:25.7cqw;width:48.493cqw}
+  .chip-fly{top:132cqw;width:10cqw}
+  .catcher-back{top:162.588cqw;left:30.634cqw;width:37.18cqw}
+  .catcher-front{top:161.271cqw;left:-24.101cqw;width:148.061cqw}
+  .footer{height:103.837cqw;font-size:4.796cqw}
+  .dice-panel{top:6.862cqw;height:52.518cqw;--dice-start:2.809cqw;--dice-period:97.209cqw}
+  .dice-edge{left:-7.554cqw;width:114.988cqw}
+  .dice-edge-bottom{top:47.962cqw}
+  .dice-fill{top:2.278cqw;height:47.482cqw}
+  .dice-row{height:13.609cqw}
+  .dice-row-1{top:3.737cqw}
+  .dice-row-2{top:19.323cqw}
+  .dice-row-3{top:34.908cqw}
+  .dice-sequence{gap:2.593cqw;padding-right:2.593cqw}
+  .dice-sequence img{width:13.609cqw}
+  .lights-dice{top:2.758cqw;left:3.782cqw;width:92.669cqw}
+  .lights-dice .light-row{height:3.24cqw}
+  .lights-dice .light-dot{width:3.24cqw;height:3.24cqw}
+  .lights-dice .light-row-top .light-dot:nth-child(odd),.lights-dice .light-row-bottom .light-dot:nth-child(even){--lit-color:#a42440;--next-color:var(--yellow)}
+  .lights-dice .light-row-top .light-dot:nth-child(even),.lights-dice .light-row-bottom .light-dot:nth-child(odd){--lit-color:var(--yellow);--next-color:#a42440}
+  .footer-credits{top:69.784cqw;bottom:auto;left:0;right:.24cqw;align-items:flex-start}
+  .footer-burst{display:block;position:absolute;z-index:5;top:83.213cqw;left:29.017cqw;width:41.966cqw;height:18.106cqw;pointer-events:none;animation:hedgehog-wobble 1.4s ease-in-out infinite alternate}
+  .footer-burst img{position:absolute;display:block;top:.38%;left:2.08%;width:95.85%;height:auto}
+  .footer-burst-phone{display:none!important}
+  .footer-burst span{position:absolute;inset:0;display:grid;place-items:center;color:var(--pink);font-size:11.511cqw;line-height:1;font-weight:700}
+}
+/* Узкий адаптив из фрейма Figma 393 × 1413. */
+@media(width < 450px){
+  .machine{height:245.547cqw;--chip-mid:29cqw;--chip-land:33cqw;--chip-hide:36cqw}
+  .zigzag{left:-68.448cqw;width:236.896cqw}
+  .zigzag-top{top:-2.799cqw}
+  .zigzag-bottom{top:233.842cqw}
+  .reel-frame-tablet,.reel-divider-tablet,.dispenser-tip-tablet{display:none}
+  .reel-frame-phone,.reel-divider-phone,.dispenser-tip-phone{display:block}
+  .lights-reels{top:22.137cqw;left:10.687cqw;width:78.626cqw}
+  .light-row{height:4.67cqw}
+  .light-dot{width:4.67cqw;height:4.67cqw;margin:0}
+  .reel-frame,.reel-divider,.reels{top:29.517cqw}
+  .reel-frame,.reels{left:1.018cqw;width:98.193cqw}
+  .reel-divider{left:32.595cqw;width:35.038cqw}
+  .reels{height:64.885cqw}
+  .triplet{font-size:18cqw}
+  .triplet span{transform:translateY(-.5cqw)}
+  .triplet span:last-child{transform:translateY(-1.2cqw)}
+  .spin-button{top:106.87cqw;left:12.468cqw;width:75.318cqw;height:19.338cqw;border-radius:5.598cqw}
+  .dispenser{top:134.86cqw;left:9.415cqw;width:81.313cqw;height:18.321cqw;border-radius:4.326cqw}
+  .dispenser-tip{top:154.77cqw;left:25.584cqw;width:47.819cqw}
+  .chip-fly{top:146cqw;width:12cqw}
+  .catcher-back{top:179.667cqw;left:27.288cqw;width:43.77cqw}
+  .catcher-front{top:178.117cqw;left:-37.15cqw;width:174.304cqw}
+  .footer{height:113.995cqw;font-size:5.089cqw}
+  .dice-panel{top:7.634cqw;height:52.417cqw;--dice-start:2.499cqw;--dice-period:97.42cqw}
+  .dice-edge{left:-7.888cqw;width:115.522cqw}
+  .dice-edge-bottom{top:47.837cqw;left:-4.326cqw;width:115.77cqw}
+  .dice-fill{top:2.29cqw;height:47.583cqw}
+  .dice-row{height:13.638cqw}
+  .dice-row-1{top:3.786cqw}
+  .dice-row-2{top:19.405cqw}
+  .dice-row-3{top:35.025cqw}
+  .dice-sequence{gap:2.598cqw;padding-right:2.598cqw}
+  .dice-sequence img{width:13.638cqw}
+  .lights-dice{top:3.562cqw;left:3.473cqw;width:92.869cqw}
+  .lights-dice .light-row{height:3.25cqw}
+  .lights-dice .light-dot{width:3.25cqw;height:3.25cqw}
+  .footer-credits{top:72.774cqw;left:0;right:0;bottom:auto;flex-direction:row;align-items:flex-start;gap:0;line-height:1.2;font-size:5.089cqw}
+  .footer-credits span:last-child{font-size:1em}
+  .footer-burst{top:89.059cqw;left:27.481cqw;width:44.529cqw;height:18.575cqw}
+  .footer-burst-tablet{display:none!important}
+  .footer-burst .footer-burst-phone{display:block!important;top:.75%;left:3.77%;width:92.46%}
+  .footer-burst span{font-size:12.214cqw}
+}
+@media(prefers-reduced-motion:reduce){.hedgehog,.chip-fly,.catcher-part,.dice-track,.light-dot{animation:none}.dice-track{transform:translateX(2.44cqw)}#spin-a:checked ~ .machine .reel-track,#spin-b:checked ~ .machine .reel-track{animation-duration:.01ms}}
